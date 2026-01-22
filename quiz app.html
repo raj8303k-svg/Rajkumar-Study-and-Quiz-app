@@ -1,0 +1,3744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn & Test | Premium Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: rgba(67, 97, 238, 0.1);
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Splash Screen - Original Style */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .splash-logo {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .splash-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .splash-subtext {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #4cc9f0;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.5s forwards;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+            max-width: 100%;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Clean Header with Login Button and Language Toggle */
+        .header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+        }
+
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--dark);
+            letter-spacing: -0.3px;
+        }
+
+        /* Language Toggle Button */
+        .language-toggle {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .language-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: rgba(247, 37, 133, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 0;
+            margin-bottom: 80px;
+        }
+
+        /* Clean Section Cards */
+        .section-card {
+            background: #ffffff;
+            border-radius: 0;
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Books Grid - With Lock Feature */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(67, 97, 238, 0.12);
+        }
+
+        .book-card.locked {
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        .lock-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--warning), var(--danger));
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .book-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-light), white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .book-card.locked .book-icon {
+            background: linear-gradient(135deg, rgba(247, 37, 133, 0.1), white);
+            color: var(--danger);
+        }
+
+        .book-content {
+            flex: 1;
+        }
+
+        .book-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .book-card.locked .book-title {
+            color: var(--danger);
+        }
+
+        .book-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .book-meta i {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .book-card.locked .book-meta i {
+            color: var(--danger);
+        }
+
+        .book-stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .book-card.locked .stat-value {
+            color: var(--danger);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        /* Units Grid - With Lock Feature */
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .unit-card {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(67, 97, 238, 0.12);
+        }
+
+        .unit-card.locked {
+            opacity: 0.8;
+            cursor: pointer;
+            border-color: var(--danger);
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: var(--danger);
+            font-size: 16px;
+        }
+
+        .pro-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--warning), var(--danger));
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .unit-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-light), white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .unit-card.locked .unit-icon {
+            background: linear-gradient(135deg, rgba(247, 37, 133, 0.1), white);
+            color: var(--danger);
+        }
+
+        .unit-content {
+            flex: 1;
+        }
+
+        .unit-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .unit-card.locked .unit-title {
+            color: var(--danger);
+        }
+
+        .unit-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .unit-meta i {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .unit-card.locked .unit-meta i {
+            color: var(--danger);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            height: 64px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: var(--transition);
+            color: var(--gray);
+            flex: 1;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active .nav-icon {
+            transform: scale(1.1);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+        }
+
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .login-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .login-btn-full {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+
+        .login-btn-full:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--gray);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Purchase Modal */
+        .purchase-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .purchase-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .purchase-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .purchase-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .purchase-header p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .price-display {
+            text-align: center;
+            margin: 24px 0;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1));
+            border-radius: var(--border-radius);
+            border: 2px solid var(--primary);
+        }
+
+        .price-display .amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .price-display .label {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .features-list {
+            margin: 24px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 10px;
+        }
+
+        .feature-item i {
+            color: var(--success);
+            font-size: 18px;
+        }
+
+        /* Registration Form in Purchase Modal */
+        .registration-form {
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .registration-preview {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--success);
+            display: none;
+        }
+
+        .preview-item {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .preview-value {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .payment-btn {
+            background: linear-gradient(135deg, var(--success), var(--primary));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-size: 15px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Order Status Message */
+        .order-status {
+            text-align: center;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .status-success {
+            background: rgba(76, 201, 240, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(248, 150, 30, 0.1);
+            border: 2px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .status-rejected {
+            background: rgba(247, 37, 133, 0.1);
+            border: 2px solid var(--danger);
+            color: var(--danger);
+        }
+
+        /* Test Section */
+        .test-section {
+            background: #ffffff;
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .test-selector {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .units-grid-test {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .unit-selector-test {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .unit-selector-test:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.08);
+        }
+
+        .unit-selector-test.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .unit-selector-test.locked {
+            opacity: 0.8;
+            cursor: pointer;
+            border-color: var(--danger);
+        }
+
+        .unit-selector-test.locked:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(247, 37, 133, 0.15);
+        }
+
+        .unit-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gray);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .unit-selector-test.selected .unit-checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: rotate(45deg);
+        }
+
+        .unit-selector-test.locked .unit-checkbox {
+            border-color: var(--danger);
+        }
+
+        .question-slider {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            margin: 20px 0;
+        }
+
+        .slider-label {
+            display: block;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Test Interface */
+        .test-interface {
+            background: #ffffff;
+            padding: 24px 20px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .question-counter {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .counter-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+        }
+
+        .timer {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .question-box {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.08);
+        }
+
+        .option-btn.selected.correct {
+            background: rgba(76, 201, 240, 0.05);
+            border-color: var(--success);
+            color: var(--success);
+            transform: translateX(4px);
+        }
+
+        .option-btn.selected.wrong {
+            background: rgba(247, 37, 133, 0.05);
+            border-color: var(--danger);
+            color: var(--danger);
+            transform: translateX(4px);
+        }
+
+        .option-label {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .option-btn:hover .option-label {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            gap: 12px;
+        }
+
+        .test-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-size: 15px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .test-btn:active {
+            transform: translateY(0);
+        }
+
+        .test-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        /* Results Page */
+        .results-container {
+            background: #ffffff;
+            padding: 24px 20px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), white);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .score-number {
+            font-size: 56px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .score-label {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .score-percentage {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.08);
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--light-gray);
+        }
+
+        /* Reading Container */
+        .reading-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ffffff;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .reading-header {
+            background: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .reading-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            flex: 1;
+        }
+
+        .reading-content-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .reading-content {
+            padding: 24px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* MCQ Items in Reading Mode */
+        .reading-mcq-item {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .reading-mcq-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.08);
+        }
+
+        .reading-mcq-question {
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .reading-mcq-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .reading-mcq-option {
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .reading-mcq-option.correct {
+            background: rgba(76, 201, 240, 0.1);
+            border-left: 4px solid var(--success);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .books-grid, .units-grid, .units-grid-test {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-controls {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .test-btn {
+                width: 100%;
+            }
+            
+            .results-actions {
+                flex-direction: column;
+            }
+            
+            .section-card,
+            .test-section,
+            .test-interface,
+            .results-container {
+                padding: 20px 16px;
+            }
+            
+            .question-box {
+                padding: 16px;
+                font-size: 17px;
+            }
+            
+            .option-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+            
+            .language-toggle {
+                position: static;
+                transform: none;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* NEW: Bulk Questions Preview Modal */
+        .bulk-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .bulk-preview-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            max-width: 800px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .bulk-preview-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .bulk-preview-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .bulk-preview-header p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .questions-count {
+            background: rgba(67, 97, 238, 0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .questions-count i {
+            font-size: 20px;
+        }
+
+        .preview-questions-list {
+            margin: 20px 0;
+        }
+
+        .preview-question-item {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .preview-question-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.08);
+        }
+
+        .preview-question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .preview-question-text {
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .preview-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .preview-option {
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .preview-option.correct {
+            background: rgba(76, 201, 240, 0.1);
+            border-left: 4px solid var(--success);
+            font-weight: 600;
+        }
+
+        .preview-option-label {
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .preview-option.correct .preview-option-label {
+            background: var(--success);
+            color: white;
+        }
+
+        .bulk-preview-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .bulk-preview-btn {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .save-questions-btn {
+            background: linear-gradient(135deg, var(--success), var(--primary));
+            color: white;
+        }
+
+        .save-questions-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .edit-questions-btn {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--dark);
+        }
+
+        .edit-questions-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen">
+        <div class="splash-logo">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="splash-text">DEVELOPED BY</div>
+        <div class="splash-subtext">RAJKUMAR</div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header with Login and Language Toggle -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 id="mainTitle">Learn & Test</h1>
+                    <p id="subTitle">Premium Education</p>
+                </div>
+            </div>
+            
+            <div class="language-toggle">
+                <button class="language-btn" id="languageToggle">
+                    <i class="fas fa-globe"></i>
+                    <span id="languageText">हिन्दी</span>
+                </button>
+            </div>
+            
+            <div id="userControls">
+                <!-- Login button will be shown here when user is not logged in -->
+                <button class="login-btn" id="showLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginText">Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Reading Section -->
+            <div id="readingSection" class="section-card">
+                <div class="section-header">
+                    <h2 id="readingTitle">Learning Materials</h2>
+                    <p id="readingSubtitle">Select a book to start reading</p>
+                </div>
+                <div id="booksList" class="books-grid">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p id="loadingBooks">Loading books...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Units Section -->
+            <div id="unitsSection" class="section-card" style="display: none;">
+                <div class="section-header">
+                    <h2 id="currentBookTitle">Units</h2>
+                    <button class="test-btn" id="backToBooksBtn" style="margin-top: 16px; background: rgba(0,0,0,0.05); color: var(--dark);">
+                        <i class="fas fa-arrow-left"></i>
+                        <span id="backToBooksText">Back to Books</span>
+                    </button>
+                </div>
+                <div id="unitsListContainer" class="units-grid">
+                    <!-- Units will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Test Section -->
+            <div id="testSection" class="test-section" style="display: none;">
+                <div id="testSelector">
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 12px; font-size: 16px;" id="selectBookLabel">Select Book</label>
+                        <select class="form-input" id="testBookSelect" style="width: 100%; padding: 14px; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; font-size: 15px; background: white; appearance: none;">
+                            <option value="" id="selectBookOption">-- Select a Book --</option>
+                        </select>
+                    </div>
+                    
+                    <div id="unitsContainer" style="display: none;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 12px; font-size: 16px;" id="selectUnitsLabel">Select Units</label>
+                        <div id="unitsList" class="units-grid-test">
+                            <!-- Units will be loaded here -->
+                        </div>
+                        
+                        <div class="question-slider">
+                            <label class="slider-label" id="questionCountLabel">Number of Questions</label>
+                            <div class="slider-container">
+                                <span class="slider-value" id="questionCount">20</span>
+                                <input type="range" id="questionSlider" min="20" max="100" value="20" step="5">
+                                <span class="slider-value">100</span>
+                            </div>
+                        </div>
+                        
+                        <button class="test-btn" id="startTestBtn" style="width: 100%; margin-top: 16px;">
+                            <i class="fas fa-play"></i>
+                            <span id="startTestText">Start Test</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Interface -->
+                <div id="testInterface" class="test-interface">
+                    <div class="test-header">
+                        <div class="question-counter">
+                            <div class="counter-number" id="currentQuestion">1</div>
+                            <span id="ofText">of</span>
+                            <div class="counter-number" id="totalQuestions">20</div>
+                        </div>
+                        <div class="timer" id="timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="timeRemaining">00:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-box" id="questionText">
+                        Loading question...
+                    </div>
+                    
+                    <div class="options-grid" id="optionsContainer">
+                        <!-- Options will be loaded here -->
+                    </div>
+                    
+                    <div id="feedback" style="display: none; padding: 16px; border-radius: 12px; margin-bottom: 16px;"></div>
+                    
+                    <div class="test-controls">
+                        <button class="test-btn" id="prevBtn" disabled style="background: rgba(0,0,0,0.05); color: var(--dark);">
+                            <i class="fas fa-arrow-left"></i>
+                            <span id="prevText">Previous</span>
+                        </button>
+                        <button class="test-btn" id="nextBtn">
+                            <span id="nextText">Next</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="test-btn" id="submitBtn" style="display: none; background: linear-gradient(135deg, var(--danger), var(--warning));">
+                            <i class="fas fa-paper-plane"></i>
+                            <span id="submitText">Submit Test</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="resultsContainer" class="results-container">
+                    <div class="score-display">
+                        <div class="score-number" id="finalScore">0/0</div>
+                        <div class="score-label" id="yourScoreText">Your Score</div>
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="correctCount">0</div>
+                            <div class="metric-label" id="correctText">Correct</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="wrongCount">0</div>
+                            <div class="metric-label" id="wrongText">Wrong</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="accuracy">0%</div>
+                            <div class="metric-label" id="accuracyText">Accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="timeTaken">0:00</div>
+                            <div class="metric-label" id="timeTakenText">Time Taken</div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="test-btn" id="retryBtn" style="background: rgba(0,0,0,0.05); color: var(--dark);">
+                            <i class="fas fa-redo"></i>
+                            <span id="retryText">Try Again</span>
+                        </button>
+                        <button class="test-btn" id="newTestBtn">
+                            <i class="fas fa-plus"></i>
+                            <span id="newTestText">New Test</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Mode -->
+            <div id="readingContainer" class="reading-container">
+                <div class="reading-header">
+                    <button class="back-btn" id="backFromReadingBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="reading-title" id="readingTitleText">Unit Questions</div>
+                    <div style="width: 40px;"></div>
+                </div>
+                <div class="reading-content-wrapper">
+                    <div class="reading-content" id="readingContent">
+                        Loading questions...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-section="reading">
+                <div class="nav-icon">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                <div class="nav-label" id="navReading">Reading</div>
+            </div>
+            <div class="nav-item" data-section="test">
+                <div class="nav-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="nav-label" id="navTest">Test</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-content">
+            <button class="close-btn" id="closeLoginModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="login-header">
+                <h2 id="loginModalTitle">Login</h2>
+                <p id="loginModalSubtitle">Enter your credentials to access premium content</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" id="emailLabel">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="passwordLabel">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-btn-full">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginButtonText">Login</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="purchase-modal" id="purchaseModal">
+        <div class="purchase-content">
+            <button class="close-btn" id="closePurchaseModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="purchase-header">
+                <h2 id="buyProPlanText">BUY PRO PLAN</h2>
+                <p id="accessAllText">Access All Books And All Content</p>
+            </div>
+            
+            <div class="price-display">
+                <div class="amount" id="proPlanPrice">₹499</div>
+                <div class="label" id="oneTimePaymentText">One Time Payment</div>
+            </div>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="feature1">Access to all locked books</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="feature2">Unlock all premium units</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="feature3">Take tests from all content</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="feature4">Lifetime access</span>
+                </div>
+            </div>
+            
+            <!-- Registration Form -->
+            <div class="registration-form" id="registrationForm">
+                <h4 style="margin-bottom: 16px; color: var(--dark);" id="registerTitle">Register to Purchase</h4>
+                <div class="form-group">
+                    <label class="form-label" id="nameLabel">Your Name</label>
+                    <input type="text" class="form-input" id="userName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="emailRegLabel">Email</label>
+                    <input type="email" class="form-input" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="setPasswordLabel">Set Password</label>
+                    <input type="password" class="form-input" id="userPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="confirmPasswordLabel">Confirm Password</label>
+                    <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="button" class="payment-btn" id="registerBtn">
+                    <i class="fas fa-user-check"></i>
+                    <span id="registerButtonText">Register & Preview</span>
+                </button>
+            </div>
+            
+            <!-- Registration Preview -->
+            <div class="registration-preview" id="registrationPreview">
+                <h4 style="margin-bottom: 16px; color: var(--success);" id="previewTitle">Registration Preview</h4>
+                <div class="preview-item">
+                    <span class="preview-label" id="previewNameLabel">Name:</span>
+                    <span class="preview-value" id="previewName"></span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label" id="previewEmailLabel">Email:</span>
+                    <span class="preview-value" id="previewEmail"></span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label" id="previewPlanLabel">Plan:</span>
+                    <span class="preview-value" id="previewPlan">Pro Plan</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label" id="previewAmountLabel">Amount:</span>
+                    <span class="preview-value" id="previewAmount">₹499</span>
+                </div>
+                
+                <button type="button" class="payment-btn" id="payOnlineBtn">
+                    <i class="fas fa-credit-card"></i>
+                    <span id="payOnlineText">PAY ONLINE</span>
+                </button>
+                
+                <p style="text-align: center; margin-top: 16px; color: var(--gray); font-size: 12px;" id="paymentInstruction">
+                    After payment, come back and click "Login Your Plan"
+                </p>
+            </div>
+            
+            <!-- Order Status -->
+            <div id="orderStatus" class="order-status" style="display: none;">
+                <h4 id="statusTitle" style="margin-bottom: 12px;"></h4>
+                <p id="statusMessage"></p>
+                <button class="payment-btn" id="loginPlanBtn" style="display: none; margin-top: 16px;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginPlanText">Login Your Plan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Bulk Questions Preview Modal -->
+    <div class="bulk-preview-modal" id="bulkPreviewModal">
+        <div class="bulk-preview-content">
+            <button class="close-btn" id="closeBulkPreviewModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="bulk-preview-header">
+                <h2 id="bulkPreviewTitle">Preview Bulk Questions</h2>
+                <p id="bulkPreviewSubtitle">Review questions before saving to database</p>
+            </div>
+            
+            <div class="questions-count" id="questionsCountInfo">
+                <i class="fas fa-list-ol"></i>
+                <span id="questionsCountText">0 Questions Found</span>
+            </div>
+            
+            <div class="preview-questions-list" id="previewQuestionsList">
+                <!-- Questions will be previewed here -->
+            </div>
+            
+            <div class="bulk-preview-actions">
+                <button class="bulk-preview-btn save-questions-btn" id="saveQuestionsBtn">
+                    <i class="fas fa-save"></i>
+                    <span id="saveQuestionsText">Save All Questions</span>
+                </button>
+                <button class="bulk-preview-btn edit-questions-btn" id="editQuestionsBtn">
+                    <i class="fas fa-edit"></i>
+                    <span id="editQuestionsText">Edit Questions</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Config -->
+    <script type="module">
+        const firebaseConfig = {
+            apiKey: "AIzaSyAfOFo2C29JaxP5w1QWYqk5aDm9datU8LE",
+            authDomain: "billfold-bistro.firebaseapp.com",
+            projectId: "billfold-bistro",
+            storageBucket: "billfold-bistro.firebasestorage.app",
+            messagingSenderId: "939829740865",
+            appId: "1:939829740865:web:b77deab7610d4ce68e8dc0"
+        };
+        
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            getDocs, 
+            query, 
+            where,
+            getDoc,
+            doc,
+            addDoc,
+            updateDoc,
+            setDoc,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // Translation Texts
+        const translations = {
+            english: {
+                // Header
+                mainTitle: "Learn & Test",
+                subTitle: "Premium Education",
+                languageText: "हिन्दी",
+                loginText: "Login",
+                logoutText: "Logout",
+                
+                // Reading Section
+                readingTitle: "Learning Materials",
+                readingSubtitle: "Select a book to start reading",
+                loadingBooks: "Loading books...",
+                backToBooksText: "Back to Books",
+                
+                // Test Section
+                selectBookLabel: "Select Book",
+                selectBookOption: "-- Select a Book --",
+                selectUnitsLabel: "Select Units",
+                questionCountLabel: "Number of Questions",
+                startTestText: "Start Test",
+                ofText: "of",
+                prevText: "Previous",
+                nextText: "Next",
+                submitText: "Submit Test",
+                yourScoreText: "Your Score",
+                correctText: "Correct",
+                wrongText: "Wrong",
+                accuracyText: "Accuracy",
+                timeTakenText: "Time Taken",
+                retryText: "Try Again",
+                newTestText: "New Test",
+                
+                // Navigation
+                navReading: "Reading",
+                navTest: "Test",
+                
+                // Login Modal
+                loginModalTitle: "Login",
+                loginModalSubtitle: "Enter your credentials to access premium content",
+                emailLabel: "Email",
+                passwordLabel: "Password",
+                loginButtonText: "Login",
+                
+                // Purchase Modal
+                buyProPlanText: "BUY PRO PLAN",
+                accessAllText: "Access All Books And All Content",
+                oneTimePaymentText: "One Time Payment",
+                feature1: "Access to all locked books",
+                feature2: "Unlock all premium units",
+                feature3: "Take tests from all content",
+                feature4: "Lifetime access",
+                registerTitle: "Register to Purchase",
+                nameLabel: "Your Name",
+                emailRegLabel: "Email",
+                setPasswordLabel: "Set Password",
+                confirmPasswordLabel: "Confirm Password",
+                registerButtonText: "Register & Preview",
+                previewTitle: "Registration Preview",
+                previewNameLabel: "Name:",
+                previewEmailLabel: "Email:",
+                previewPlanLabel: "Plan:",
+                previewAmountLabel: "Amount:",
+                payOnlineText: "PAY ONLINE",
+                paymentInstruction: "After payment, come back and click 'Login Your Plan'",
+                loginPlanText: "Login Your Plan",
+                
+                // Bulk Preview Modal
+                bulkPreviewTitle: "Preview Bulk Questions",
+                bulkPreviewSubtitle: "Review questions before saving to database",
+                saveQuestionsText: "Save All Questions",
+                editQuestionsText: "Edit Questions",
+                questionsCountText: "Questions Found",
+                
+                // Common
+                loading: "Loading...",
+                noContent: "No content available",
+                errorLoading: "Error loading content",
+                tryAgainLater: "Please try again later"
+            },
+            hindi: {
+                // Header
+                mainTitle: "सीखें और परखें",
+                subTitle: "प्रीमियम शिक्षा",
+                languageText: "English",
+                loginText: "लॉगिन",
+                logoutText: "लॉगआउट",
+                
+                // Reading Section
+                readingTitle: "अध्ययन सामग्री",
+                readingSubtitle: "पढ़ना शुरू करने के लिए एक पुस्तक चुनें",
+                loadingBooks: "पुस्तकें लोड हो रही हैं...",
+                backToBooksText: "पुस्तकों पर वापस जाएं",
+                
+                // Test Section
+                selectBookLabel: "पुस्तक चुनें",
+                selectBookOption: "-- एक पुस्तक चुनें --",
+                selectUnitsLabel: "यूनिट चुनें",
+                questionCountLabel: "प्रश्नों की संख्या",
+                startTestText: "टेस्ट शुरू करें",
+                ofText: "में से",
+                prevText: "पिछला",
+                nextText: "अगला",
+                submitText: "टेस्ट जमा करें",
+                yourScoreText: "आपका स्कोर",
+                correctText: "सही",
+                wrongText: "गलत",
+                accuracyText: "सटीकता",
+                timeTakenText: "लिया गया समय",
+                retryText: "फिर से प्रयास करें",
+                newTestText: "नया टेस्ट",
+                
+                // Navigation
+                navReading: "पठन",
+                navTest: "टेस्ट",
+                
+                // Login Modal
+                loginModalTitle: "लॉगिन",
+                loginModalSubtitle: "प्रीमियम सामग्री तक पहुंचने के लिए अपनी जानकारी दर्ज करें",
+                emailLabel: "ईमेल",
+                passwordLabel: "पासवर्ड",
+                loginButtonText: "लॉगिन",
+                
+                // Purchase Modal
+                buyProPlanText: "प्रो प्लान खरीदें",
+                accessAllText: "सभी पुस्तकों और सामग्री तक पहुंच",
+                oneTimePaymentText: "एक बार का भुगतान",
+                feature1: "सभी लॉक्ड पुस्तकों तक पहुंच",
+                feature2: "सभी प्रीमियम यूनिट अनलॉक करें",
+                feature3: "सभी सामग्री से टेस्ट दें",
+                feature4: "आजीवन पहुंच",
+                registerTitle: "खरीदने के लिए रजिस्टर करें",
+                nameLabel: "आपका नाम",
+                emailRegLabel: "ईमेल",
+                setPasswordLabel: "पासवर्ड सेट करें",
+                confirmPasswordLabel: "पासवर्ड की पुष्टि करें",
+                registerButtonText: "रजिस्टर करें और प्रीव्यू देखें",
+                previewTitle: "रजिस्ट्रेशन प्रीव्यू",
+                previewNameLabel: "नाम:",
+                previewEmailLabel: "ईमेल:",
+                previewPlanLabel: "प्लान:",
+                previewAmountLabel: "राशि:",
+                payOnlineText: "ऑनलाइन भुगतान करें",
+                paymentInstruction: "भुगतान के बाद वापस आकर 'अपने प्लान में लॉगिन करें' पर क्लिक करें",
+                loginPlanText: "अपने प्लान में लॉगिन करें",
+                
+                // Bulk Preview Modal
+                bulkPreviewTitle: "बल्क प्रश्नों का प्रीव्यू",
+                bulkPreviewSubtitle: "डेटाबेस में सेव करने से पहले प्रश्नों की समीक्षा करें",
+                saveQuestionsText: "सभी प्रश्न सेव करें",
+                editQuestionsText: "प्रश्न संपादित करें",
+                questionsCountText: "प्रश्न मिले",
+                
+                // Common
+                loading: "लोड हो रहा है...",
+                noContent: "कोई सामग्री उपलब्ध नहीं",
+                errorLoading: "सामग्री लोड करने में त्रुटि",
+                tryAgainLater: "कृपया बाद में पुनः प्रयास करें"
+            }
+        };
+        
+        // Main Application Code
+        document.addEventListener('DOMContentLoaded', () => {
+            // App State
+            let currentUser = null;
+            let currentBook = null;
+            let lockedUnits = [];
+            let selectedUnits = [];
+            let testQuestions = [];
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let testStartTime = null;
+            let timerInterval = null;
+            let timeRemaining = 0;
+            let proPlanPrice = "₹499";
+            let adminUPI = "";
+            let currentOrder = null;
+            let currentLanguage = 'hindi'; // Default language is Hindi
+            
+            // NEW: Bulk Questions State
+            let parsedMCQs = [];
+            let currentUnitIdForBulk = null;
+            let currentBookIdForBulk = null;
+            
+            // DOM Elements for translation
+            const translatableElements = {
+                // Header
+                mainTitle: document.getElementById('mainTitle'),
+                subTitle: document.getElementById('subTitle'),
+                languageText: document.getElementById('languageText'),
+                loginText: document.getElementById('loginText'),
+                
+                // Reading Section
+                readingTitle: document.getElementById('readingTitle'),
+                readingSubtitle: document.getElementById('readingSubtitle'),
+                loadingBooks: document.getElementById('loadingBooks'),
+                backToBooksText: document.getElementById('backToBooksText'),
+                
+                // Test Section
+                selectBookLabel: document.getElementById('selectBookLabel'),
+                selectBookOption: document.getElementById('selectBookOption'),
+                selectUnitsLabel: document.getElementById('selectUnitsLabel'),
+                questionCountLabel: document.getElementById('questionCountLabel'),
+                startTestText: document.getElementById('startTestText'),
+                ofText: document.getElementById('ofText'),
+                prevText: document.getElementById('prevText'),
+                nextText: document.getElementById('nextText'),
+                submitText: document.getElementById('submitText'),
+                yourScoreText: document.getElementById('yourScoreText'),
+                correctText: document.getElementById('correctText'),
+                wrongText: document.getElementById('wrongText'),
+                accuracyText: document.getElementById('accuracyText'),
+                timeTakenText: document.getElementById('timeTakenText'),
+                retryText: document.getElementById('retryText'),
+                newTestText: document.getElementById('newTestText'),
+                
+                // Navigation
+                navReading: document.getElementById('navReading'),
+                navTest: document.getElementById('navTest'),
+                
+                // Login Modal
+                loginModalTitle: document.getElementById('loginModalTitle'),
+                loginModalSubtitle: document.getElementById('loginModalSubtitle'),
+                emailLabel: document.getElementById('emailLabel'),
+                passwordLabel: document.getElementById('passwordLabel'),
+                loginButtonText: document.getElementById('loginButtonText'),
+                
+                // Purchase Modal
+                buyProPlanText: document.getElementById('buyProPlanText'),
+                accessAllText: document.getElementById('accessAllText'),
+                oneTimePaymentText: document.getElementById('oneTimePaymentText'),
+                feature1: document.getElementById('feature1'),
+                feature2: document.getElementById('feature2'),
+                feature3: document.getElementById('feature3'),
+                feature4: document.getElementById('feature4'),
+                registerTitle: document.getElementById('registerTitle'),
+                nameLabel: document.getElementById('nameLabel'),
+                emailRegLabel: document.getElementById('emailRegLabel'),
+                setPasswordLabel: document.getElementById('setPasswordLabel'),
+                confirmPasswordLabel: document.getElementById('confirmPasswordLabel'),
+                registerButtonText: document.getElementById('registerButtonText'),
+                previewTitle: document.getElementById('previewTitle'),
+                previewNameLabel: document.getElementById('previewNameLabel'),
+                previewEmailLabel: document.getElementById('previewEmailLabel'),
+                previewPlanLabel: document.getElementById('previewPlanLabel'),
+                previewAmountLabel: document.getElementById('previewAmountLabel'),
+                payOnlineText: document.getElementById('payOnlineText'),
+                paymentInstruction: document.getElementById('paymentInstruction'),
+                loginPlanText: document.getElementById('loginPlanText'),
+                
+                // Bulk Preview Modal
+                bulkPreviewTitle: document.getElementById('bulkPreviewTitle'),
+                bulkPreviewSubtitle: document.getElementById('bulkPreviewSubtitle'),
+                saveQuestionsText: document.getElementById('saveQuestionsText'),
+                editQuestionsText: document.getElementById('editQuestionsText')
+            };
+            
+            // Function to apply translations
+            function applyTranslations(lang) {
+                const texts = translations[lang];
+                for (const [key, element] of Object.entries(translatableElements)) {
+                    if (element && texts[key]) {
+                        element.textContent = texts[key];
+                    }
+                }
+                
+                // Update language button text
+                if (lang === 'hindi') {
+                    document.getElementById('languageText').textContent = 'English';
+                } else {
+                    document.getElementById('languageText').textContent = 'हिन्दी';
+                }
+                
+                // Update logout button if user is logged in
+                if (currentUser) {
+                    const logoutBtn = document.querySelector('.logout-btn');
+                    if (logoutBtn) {
+                        logoutBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> ${texts.logoutText}`;
+                    }
+                }
+            }
+            
+            // Toggle language
+            function toggleLanguage() {
+                currentLanguage = currentLanguage === 'hindi' ? 'english' : 'hindi';
+                applyTranslations(currentLanguage);
+                localStorage.setItem('userLanguage', currentLanguage);
+            }
+            
+            // Other DOM Elements
+            const splashScreen = document.getElementById('splashScreen');
+            const appContainer = document.querySelector('.app-container');
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = ['readingSection', 'testSection', 'unitsSection'];
+            const booksList = document.getElementById('booksList');
+            const currentBookTitle = document.getElementById('currentBookTitle');
+            const backToBooksBtn = document.getElementById('backToBooksBtn');
+            const unitsListContainer = document.getElementById('unitsListContainer');
+            const testBookSelect = document.getElementById('testBookSelect');
+            const unitsContainer = document.getElementById('unitsContainer');
+            const unitsList = document.getElementById('unitsList');
+            const questionSlider = document.getElementById('questionSlider');
+            const questionCount = document.getElementById('questionCount');
+            const startTestBtn = document.getElementById('startTestBtn');
+            const testInterface = document.getElementById('testInterface');
+            const testSelector = document.getElementById('testSelector');
+            const currentQuestion = document.getElementById('currentQuestion');
+            const totalQuestions = document.getElementById('totalQuestions');
+            const questionText = document.getElementById('questionText');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const feedback = document.getElementById('feedback');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const finalScore = document.getElementById('finalScore');
+            const scorePercentage = document.getElementById('scorePercentage');
+            const correctCount = document.getElementById('correctCount');
+            const wrongCount = document.getElementById('wrongCount');
+            const accuracy = document.getElementById('accuracy');
+            const timeTaken = document.getElementById('timeTaken');
+            const retryBtn = document.getElementById('retryBtn');
+            const newTestBtn = document.getElementById('newTestBtn');
+            const backFromReadingBtn = document.getElementById('backFromReadingBtn');
+            const readingContainer = document.getElementById('readingContainer');
+            const readingTitle = document.getElementById('readingTitleText');
+            const readingContent = document.getElementById('readingContent');
+            const timeRemainingEl = document.getElementById('timeRemaining');
+            const readingSection = document.getElementById('readingSection');
+            const unitsSection = document.getElementById('unitsSection');
+            const testSection = document.getElementById('testSection');
+            const userControls = document.getElementById('userControls');
+            const showLoginBtn = document.getElementById('showLoginBtn');
+            const loginModal = document.getElementById('loginModal');
+            const closeLoginModal = document.getElementById('closeLoginModal');
+            const loginForm = document.getElementById('loginForm');
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPassword = document.getElementById('loginPassword');
+            const purchaseModal = document.getElementById('purchaseModal');
+            const closePurchaseModal = document.getElementById('closePurchaseModal');
+            const proPlanPriceEl = document.getElementById('proPlanPrice');
+            const userName = document.getElementById('userName');
+            const userEmail = document.getElementById('userEmail');
+            const userPassword = document.getElementById('userPassword');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const registerBtn = document.getElementById('registerBtn');
+            const registrationForm = document.getElementById('registrationForm');
+            const registrationPreview = document.getElementById('registrationPreview');
+            const previewName = document.getElementById('previewName');
+            const previewEmail = document.getElementById('previewEmail');
+            const previewAmount = document.getElementById('previewAmount');
+            const payOnlineBtn = document.getElementById('payOnlineBtn');
+            const orderStatus = document.getElementById('orderStatus');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusMessage = document.getElementById('statusMessage');
+            const loginPlanBtn = document.getElementById('loginPlanBtn');
+            
+            // NEW: Bulk Preview Elements
+            const bulkPreviewModal = document.getElementById('bulkPreviewModal');
+            const closeBulkPreviewModal = document.getElementById('closeBulkPreviewModal');
+            const questionsCountInfo = document.getElementById('questionsCountInfo');
+            const questionsCountText = document.getElementById('questionsCountText');
+            const previewQuestionsList = document.getElementById('previewQuestionsList');
+            const saveQuestionsBtn = document.getElementById('saveQuestionsBtn');
+            const editQuestionsBtn = document.getElementById('editQuestionsBtn');
+            
+            // Language Toggle
+            document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+            
+            // Generate random verification code
+            function generateVerificationCode() {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let code = '';
+                for (let i = 0; i < 5; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return code;
+            }
+            
+            // Check if user is logged in
+            function checkAuth() {
+                const user = localStorage.getItem('user');
+                if (user) {
+                    currentUser = JSON.parse(user);
+                    showUserInfo();
+                }
+                
+                // Check saved language preference
+                const savedLang = localStorage.getItem('userLanguage');
+                if (savedLang) {
+                    currentLanguage = savedLang;
+                    applyTranslations(currentLanguage);
+                }
+            }
+            
+            // Show user info in header
+            function showUserInfo() {
+                if (currentUser) {
+                    const texts = translations[currentLanguage];
+                    userControls.innerHTML = `
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span style="font-weight: 600; font-size: 14px;">${currentUser.name}</span>
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                ${texts.logoutText}
+                            </button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('logoutBtn').addEventListener('click', logout);
+                } else {
+                    userControls.innerHTML = `
+                        <button class="login-btn" id="showLoginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span id="loginText">${translations[currentLanguage].loginText}</span>
+                        </button>
+                    `;
+                    document.getElementById('showLoginBtn').addEventListener('click', () => {
+                        loginModal.style.display = 'flex';
+                    });
+                }
+            }
+            
+            // Logout function
+            function logout() {
+                localStorage.removeItem('user');
+                currentUser = null;
+                showUserInfo();
+                location.reload();
+            }
+            
+            // Login function
+            async function login(email, password) {
+                try {
+                    const usersQuery = query(
+                        collection(db, 'users'),
+                        where('email', '==', email),
+                        where('password', '==', password)
+                    );
+                    
+                    const usersSnapshot = await getDocs(usersQuery);
+                    
+                    if (usersSnapshot.empty) {
+                        alert('Invalid credentials');
+                        return false;
+                    }
+                    
+                    const userDoc = usersSnapshot.docs[0];
+                    const userData = userDoc.data();
+                    
+                    // Check user status
+                    if (userData.status === 'rejected') {
+                        alert('Your account has been rejected. Please contact support.');
+                        return false;
+                    } else if (userData.status === 'pending') {
+                        alert('Your account is pending approval. Please wait for admin approval.');
+                        return false;
+                    }
+                    
+                    currentUser = {
+                        id: userDoc.id,
+                        ...userData
+                    };
+                    
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    showUserInfo();
+                    loginModal.style.display = 'none';
+                    loginForm.reset();
+                    
+                    // Reload books to show unlocked content
+                    loadBooks();
+                    loadSettings();
+                    
+                    return true;
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert('Login failed. Please try again.');
+                    return false;
+                }
+            }
+            
+            // Check if content is locked for current user
+            function isContentLocked(contentId, type = 'unit') {
+                if (currentUser && currentUser.status === 'approved') return false; // Approved users have access to everything
+                
+                if (type === 'unit') {
+                    return lockedUnits.includes(contentId);
+                }
+                return false;
+            }
+            
+            // Load settings from admin
+            async function loadSettings() {
+                try {
+                    const settingsDoc = await getDoc(doc(db, 'settings', 'proPlan'));
+                    if (settingsDoc.exists()) {
+                        const settings = settingsDoc.data();
+                        proPlanPrice = settings.price ? `₹${settings.price}` : "₹499";
+                        adminUPI = settings.upiId || "";
+                        proPlanPriceEl.textContent = proPlanPrice;
+                        previewAmount.textContent = proPlanPrice;
+                    }
+                    
+                    // Load locked units
+                    const lockedUnitsDoc = await getDoc(doc(db, 'settings', 'lockedUnits'));
+                    if (lockedUnitsDoc.exists()) {
+                        lockedUnits = lockedUnitsDoc.data().unitIds || [];
+                    }
+                } catch (error) {
+                    console.error('Error loading settings:', error);
+                }
+            }
+            
+            // Show purchase modal for locked content
+            function showPurchaseModal() {
+                resetPurchaseModal();
+                purchaseModal.style.display = 'flex';
+            }
+            
+            // Reset purchase modal
+            function resetPurchaseModal() {
+                registrationForm.style.display = 'block';
+                registrationPreview.style.display = 'none';
+                orderStatus.style.display = 'none';
+                userName.value = '';
+                userEmail.value = '';
+                userPassword.value = '';
+                confirmPassword.value = '';
+                currentOrder = null;
+            }
+            
+            // Handle registration
+            registerBtn.addEventListener('click', () => {
+                const name = userName.value.trim();
+                const email = userEmail.value.trim();
+                const password = userPassword.value.trim();
+                const confirmPass = confirmPassword.value.trim();
+                
+                if (!name || !email || !password || !confirmPass) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                if (password !== confirmPass) {
+                    alert('Passwords do not match');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    alert('Password must be at least 6 characters');
+                    return;
+                }
+                
+                // Show preview
+                previewName.textContent = name;
+                previewEmail.textContent = email;
+                registrationForm.style.display = 'none';
+                registrationPreview.style.display = 'block';
+                
+                // Store user data for later
+                currentOrder = {
+                    name: name,
+                    email: email,
+                    password: password,
+                    amount: proPlanPrice
+                };
+            });
+            
+            // Handle payment
+            payOnlineBtn.addEventListener('click', async () => {
+                if (!currentOrder || !adminUPI) {
+                    alert('Please complete registration first or payment system not configured');
+                    return;
+                }
+                
+                try {
+                    // Create user record
+                    const userRef = await addDoc(collection(db, 'users'), {
+                        ...currentOrder,
+                        status: 'pending',
+                        createdAt: serverTimestamp()
+                    });
+                    
+                    // Generate verification code
+                    const verificationCode = generateVerificationCode();
+                    
+                    // Create order record
+                    const orderRef = await addDoc(collection(db, 'orders'), {
+                        userId: userRef.id,
+                        name: currentOrder.name,
+                        email: currentOrder.email,
+                        amount: currentOrder.amount,
+                        status: 'unpaid',
+                        verificationCode: verificationCode,
+                        createdAt: serverTimestamp()
+                    });
+                    
+                    // Store order ID for later reference
+                    currentOrder.id = orderRef.id;
+                    
+                    // Generate UPI payment link
+                    const amount = currentOrder.amount.replace('₹', '');
+                    const upiLink = `upi://pay?pa=${adminUPI}&pn=LearnAndTest&am=${amount}&tn=Pro Plan Payment - ${verificationCode} - ${currentOrder.name}&cu=INR`;
+                    
+                    // Show payment instructions
+                    registrationPreview.style.display = 'none';
+                    orderStatus.style.display = 'block';
+                    orderStatus.className = 'order-status status-pending';
+                    statusTitle.innerHTML = '<i class="fas fa-clock"></i> Payment Pending';
+                    statusMessage.innerHTML = `
+                        <p>Click the button below to complete payment:</p>
+                        <button class="payment-btn" onclick="window.open('${upiLink}', '_blank')" style="margin-top: 12px;">
+                            <i class="fas fa-external-link-alt"></i>
+                            ${currentLanguage === 'hindi' ? 'भुगतान लिंक खोलें' : 'Open Payment Link'}
+                        </button>
+                        <p style="margin-top: 12px; font-size: 14px; color: var(--gray);">
+                            ${currentLanguage === 'hindi' ? 'भुगतान पूरा करने के बाद, एडमिन की मंजूरी का इंतजार करें। फिर वापस आकर लॉगिन करें।' : 'After completing payment, wait for admin approval. Then come back and login.'}
+                        </p>
+                    `;
+                    loginPlanBtn.style.display = 'block';
+                    
+                    // Store user data for auto-fill
+                    localStorage.setItem('pendingUser', JSON.stringify({
+                        email: currentOrder.email,
+                        password: currentOrder.password
+                    }));
+                    
+                } catch (error) {
+                    console.error('Error creating order:', error);
+                    alert('Error processing order. Please try again.');
+                }
+            });
+            
+            // Login plan button
+            loginPlanBtn.addEventListener('click', () => {
+                purchaseModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+                
+                // Auto-fill login form if pending user exists
+                const pendingUser = localStorage.getItem('pendingUser');
+                if (pendingUser) {
+                    const user = JSON.parse(pendingUser);
+                    loginEmail.value = user.email;
+                    loginPassword.value = user.password;
+                    localStorage.removeItem('pendingUser');
+                }
+            });
+            
+            // Splash Screen
+            setTimeout(() => {
+                splashScreen.style.opacity = '0';
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    appContainer.style.display = 'block';
+                    checkAuth();
+                    loadSettings();
+                    loadBooks();
+                }, 400);
+            }, 2000);
+            
+            // Modal Controls
+            showLoginBtn?.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+            
+            closeLoginModal.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            });
+            
+            closePurchaseModal.addEventListener('click', () => {
+                purchaseModal.style.display = 'none';
+                resetPurchaseModal();
+            });
+            
+            // NEW: Bulk Preview Modal Controls
+            closeBulkPreviewModal.addEventListener('click', () => {
+                bulkPreviewModal.style.display = 'none';
+            });
+            
+            editQuestionsBtn.addEventListener('click', () => {
+                bulkPreviewModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+                if (e.target === purchaseModal) {
+                    purchaseModal.style.display = 'none';
+                    resetPurchaseModal();
+                }
+                if (e.target === bulkPreviewModal) {
+                    bulkPreviewModal.style.display = 'none';
+                }
+            });
+            
+            // Login Form
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = loginEmail.value.trim();
+                const password = loginPassword.value.trim();
+                
+                if (!email || !password) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                const success = await login(email, password);
+                
+                if (success) {
+                    alert('Login successful!');
+                }
+            });
+            
+            // Navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const section = item.dataset.section;
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    sections.forEach(sec => {
+                        document.getElementById(sec).style.display = 'none';
+                    });
+                    
+                    readingContainer.style.display = 'none';
+                    
+                    if (section === 'reading') {
+                        readingSection.style.display = 'block';
+                        loadBooks();
+                    } else if (section === 'test') {
+                        testSection.style.display = 'block';
+                        resetTest();
+                    }
+                });
+            });
+            
+            // Back to Books
+            backToBooksBtn.addEventListener('click', () => {
+                unitsSection.style.display = 'none';
+                readingSection.style.display = 'block';
+                document.querySelector('.nav-item[data-section="reading"]').click();
+            });
+            
+            // Back from Reading
+            backFromReadingBtn.addEventListener('click', () => {
+                readingContainer.style.display = 'none';
+                unitsSection.style.display = 'block';
+            });
+            
+            // Load Books with lock status - UPDATED LOGIC
+            async function loadBooks() {
+                try {
+                    booksList.innerHTML = `
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            <p>${translations[currentLanguage].loadingBooks}</p>
+                        </div>
+                    `;
+                    
+                    const querySnapshot = await getDocs(collection(db, 'books'));
+                    testBookSelect.innerHTML = `<option value="">${translations[currentLanguage].selectBookOption}</option>`;
+                    
+                    if (querySnapshot.empty) {
+                        booksList.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-book"></i>
+                                <h3>${translations[currentLanguage].noContent}</h3>
+                                <p>${translations[currentLanguage].tryAgainLater}</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    let booksHTML = '';
+                    
+                    for (const docItem of querySnapshot.docs) {
+                        const book = docItem.data();
+                        const bookId = docItem.id;
+                        
+                        // Get unit count
+                        const unitsQuery = query(collection(db, 'units'), where('bookId', '==', bookId));
+                        const unitsSnapshot = await getDocs(unitsQuery);
+                        const unitCount = unitsSnapshot.size;
+                        
+                        // Get locked unit count
+                        let lockedCount = 0;
+                        const unitIds = unitsSnapshot.docs.map(doc => doc.id);
+                        lockedCount = unitIds.filter(id => lockedUnits.includes(id)).length;
+                        
+                        // Get question count
+                        let questionCount = 0;
+                        if (unitsSnapshot.docs.length > 0) {
+                            const questionsQuery = query(collection(db, 'questions'), where('unitId', 'in', unitIds));
+                            const questionsSnapshot = await getDocs(questionsQuery);
+                            questionCount = questionsSnapshot.size;
+                        }
+                        
+                        // NEW LOGIC: Check if ALL units are locked
+                        const allUnitsLocked = unitCount > 0 && lockedCount === unitCount;
+                        // Check if any unit is locked (for badge display)
+                        const hasLockedUnits = lockedCount > 0;
+                        
+                        booksHTML += `
+                            <div class="book-card ${allUnitsLocked && (!currentUser || currentUser.status !== 'approved') ? 'locked' : ''}" data-book-id="${bookId}">
+                                ${hasLockedUnits && (!currentUser || currentUser.status !== 'approved') ? '<div class="lock-badge"><i class="fas fa-lock"></i> PRO PLAN</div>' : ''}
+                                <div class="book-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="book-content">
+                                    <div class="book-title">${book.name}</div>
+                                    <div class="book-meta">
+                                        <span><i class="fas fa-layer-group"></i> ${unitCount} Units ${hasLockedUnits ? `(${lockedCount} Locked)` : ''}</span>
+                                        <span><i class="fas fa-question-circle"></i> ${questionCount} Questions</span>
+                                    </div>
+                                    <div class="book-stats">
+                                        <div class="stat">
+                                            <span class="stat-value">${unitCount}</span>
+                                            <span class="stat-label">Units</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">${lockedCount}</span>
+                                            <span class="stat-label">Locked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        // Add to test selector
+                        const option = document.createElement('option');
+                        option.value = bookId;
+                        option.textContent = `${book.name} (${unitCount} units)`;
+                        testBookSelect.appendChild(option);
+                    }
+                    
+                    booksList.innerHTML = booksHTML;
+                    
+                    // Add click event to book cards - UPDATED LOGIC
+                    document.querySelectorAll('.book-card').forEach(card => {
+                        card.addEventListener('click', () => {
+                            const bookId = card.dataset.bookId;
+                            const allUnitsLocked = card.classList.contains('locked');
+                            
+                            if (allUnitsLocked && (!currentUser || currentUser.status !== 'approved')) {
+                                // If ALL units are locked, show purchase modal
+                                showPurchaseModal();
+                            } else {
+                                // If at least one unit is unlocked, show units
+                                showUnitsForBook(bookId);
+                            }
+                        });
+                    });
+                    
+                } catch (error) {
+                    console.error('Error loading books:', error);
+                    booksList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>${translations[currentLanguage].errorLoading}</h3>
+                            <p>${translations[currentLanguage].tryAgainLater}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Show Units for Book
+            async function showUnitsForBook(bookId) {
+                try {
+                    const bookDoc = await getDoc(doc(db, 'books', bookId));
+                    if (!bookDoc.exists()) {
+                        alert('Book not found!');
+                        return;
+                    }
+                    
+                    const book = bookDoc.data();
+                    currentBook = book;
+                    
+                    currentBookTitle.textContent = `Units in "${book.name}"`;
+                    readingSection.style.display = 'none';
+                    unitsSection.style.display = 'block';
+                    
+                    await loadUnitsForBook(bookId);
+                    
+                } catch (error) {
+                    console.error('Error loading book:', error);
+                    alert('Error loading book details');
+                }
+            }
+            
+            // Load Units for Book with lock status
+            async function loadUnitsForBook(bookId) {
+                try {
+                    unitsListContainer.innerHTML = `
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            <p>${translations[currentLanguage].loading}</p>
+                        </div>
+                    `;
+                    
+                    const unitsQuery = query(collection(db, 'units'), where('bookId', '==', bookId));
+                    const unitsSnapshot = await getDocs(unitsQuery);
+                    
+                    if (unitsSnapshot.empty) {
+                        unitsListContainer.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-book-open"></i>
+                                <h3>${translations[currentLanguage].noContent}</h3>
+                                <p>${translations[currentLanguage].tryAgainLater}</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    let unitsHTML = '';
+                    
+                    for (const docItem of unitsSnapshot.docs) {
+                        const unit = docItem.data();
+                        const unitId = docItem.id;
+                        
+                        // Get question count for this unit
+                        const questionsQuery = query(collection(db, 'questions'), where('unitId', '==', unitId));
+                        const questionsSnapshot = await getDocs(questionsQuery);
+                        const questionCount = questionsSnapshot.size;
+                        
+                        // Check if unit is locked
+                        const isLocked = isContentLocked(unitId, 'unit');
+                        
+                        unitsHTML += `
+                            <div class="unit-card ${isLocked ? 'locked' : ''}" data-unit-id="${unitId}">
+                                ${isLocked ? `
+                                    <div class="pro-badge">
+                                        <i class="fas fa-crown"></i>
+                                        PRO PLAN
+                                    </div>
+                                ` : ''}
+                                <div class="unit-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="unit-content">
+                                    <div class="unit-title">${unit.title}</div>
+                                    <div class="unit-meta">
+                                        <span><i class="fas fa-question-circle"></i> ${questionCount} Questions</span>
+                                        <span><i class="fas fa-calendar"></i> ${unit.createdAt?.seconds ? new Date(unit.createdAt.seconds * 1000).toLocaleDateString() : 'N/A'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    unitsListContainer.innerHTML = unitsHTML;
+                    
+                    // Add click event to unit cards
+                    document.querySelectorAll('.unit-card').forEach(card => {
+                        card.addEventListener('click', () => {
+                            const unitId = card.dataset.unitId;
+                            const isLocked = card.classList.contains('locked');
+                            
+                            if (isLocked && (!currentUser || currentUser.status !== 'approved')) {
+                                showPurchaseModal();
+                            } else {
+                                openUnit(unitId);
+                            }
+                        });
+                    });
+                    
+                } catch (error) {
+                    console.error('Error loading units:', error);
+                    unitsListContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>${translations[currentLanguage].errorLoading}</h3>
+                            <p>${translations[currentLanguage].tryAgainLater}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Open Unit
+            async function openUnit(unitId) {
+                try {
+                    const unitDoc = await getDoc(doc(db, 'units', unitId));
+                    if (!unitDoc.exists()) {
+                        alert('Unit not found!');
+                        return;
+                    }
+                    
+                    const unit = unitDoc.data();
+                    readingTitle.textContent = unit.title;
+                    
+                    const questionsQuery = query(collection(db, 'questions'), where('unitId', '==', unitId));
+                    const questionsSnapshot = await getDocs(questionsQuery);
+                    
+                    if (questionsSnapshot.empty) {
+                        readingContent.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-question-circle"></i>
+                                <h3>${translations[currentLanguage].noContent}</h3>
+                                <p>${translations[currentLanguage].tryAgainLater}</p>
+                            </div>
+                        `;
+                    } else {
+                        let mcqHTML = '';
+                        let questionNum = 1;
+                        
+                        questionsSnapshot.forEach((doc) => {
+                            const question = doc.data();
+                            
+                            mcqHTML += `
+                                <div class="reading-mcq-item">
+                                    <div class="reading-mcq-question">${questionNum}. ${question.questionText}</div>
+                                    <div class="reading-mcq-options">
+                                        <div class="reading-mcq-option ${question.correctOption === 'A' ? 'correct' : ''}">
+                                            <span style="font-weight: 600; margin-right: 10px;">A.</span> 
+                                            ${question.options.A}
+                                            ${question.correctOption === 'A' ? '<span style="margin-left: auto; color: var(--success); font-size: 14px;">✓</span>' : ''}
+                                        </div>
+                                        <div class="reading-mcq-option ${question.correctOption === 'B' ? 'correct' : ''}">
+                                            <span style="font-weight: 600; margin-right: 10px;">B.</span> 
+                                            ${question.options.B}
+                                            ${question.correctOption === 'B' ? '<span style="margin-left: auto; color: var(--success); font-size: 14px;">✓</span>' : ''}
+                                        </div>
+                                        <div class="reading-mcq-option ${question.correctOption === 'C' ? 'correct' : ''}">
+                                            <span style="font-weight: 600; margin-right: 10px;">C.</span> 
+                                            ${question.options.C}
+                                            ${question.correctOption === 'C' ? '<span style="margin-left: auto; color: var(--success); font-size: 14px;">✓</span>' : ''}
+                                        </div>
+                                        <div class="reading-mcq-option ${question.correctOption === 'D' ? 'correct' : ''}">
+                                            <span style="font-weight: 600; margin-right: 10px;">D.</span> 
+                                            ${question.options.D}
+                                            ${question.correctOption === 'D' ? '<span style="margin-left: auto; color: var(--success); font-size: 14px;">✓</span>' : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            questionNum++;
+                        });
+                        
+                        readingContent.innerHTML = mcqHTML;
+                    }
+                    
+                    if (unit.textColor) {
+                        readingContent.style.color = unit.textColor;
+                    }
+                    
+                    if (unit.fontSize) {
+                        readingContent.style.fontSize = unit.fontSize + 'px';
+                    }
+                    
+                    unitsSection.style.display = 'none';
+                    readingContainer.style.display = 'flex';
+                    
+                } catch (error) {
+                    console.error('Error opening unit:', error);
+                    readingContent.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>${translations[currentLanguage].errorLoading}</h3>
+                            <p>${translations[currentLanguage].tryAgainLater}</p>
+                        </div>
+                    `;
+                    unitsSection.style.display = 'none';
+                    readingContainer.style.display = 'flex';
+                }
+            }
+            
+            // Test Book Selection
+            testBookSelect.addEventListener('change', async (e) => {
+                const bookId = e.target.value;
+                
+                if (!bookId) {
+                    unitsContainer.style.display = 'none';
+                    return;
+                }
+                
+                try {
+                    const unitsQuery = query(collection(db, 'units'), where('bookId', '==', bookId));
+                    const unitsSnapshot = await getDocs(unitsQuery);
+                    
+                    selectedUnits = [];
+                    unitsList.innerHTML = '';
+                    
+                    unitsSnapshot.forEach((doc) => {
+                        const unit = doc.data();
+                        const unitId = doc.id;
+                        
+                        // Check if unit is locked
+                        const isLocked = isContentLocked(unitId, 'unit');
+                        
+                        const unitElement = document.createElement('div');
+                        unitElement.className = `unit-selector-test ${isLocked ? 'locked' : ''}`;
+                        unitElement.innerHTML = `
+                            <div class="unit-checkbox">
+                                <i class="fas fa-check" style="display: none;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 15px;">${unit.title}</div>
+                                <div style="font-size: 13px; color: var(--gray); margin-top: 4px;">
+                                    ${isLocked ? '<span style="color: var(--danger);"><i class="fas fa-lock"></i> PRO PLAN REQUIRED</span>' : 'Click to select'}
+                                </div>
+                            </div>
+                        `;
+                        
+                        if (!isLocked || (currentUser && currentUser.status === 'approved')) {
+                            unitElement.addEventListener('click', () => {
+                                unitElement.classList.toggle('selected');
+                                const checkboxIcon = unitElement.querySelector('.fa-check');
+                                
+                                if (unitElement.classList.contains('selected')) {
+                                    selectedUnits.push(unitId);
+                                    checkboxIcon.style.display = 'block';
+                                    unitElement.querySelector('.unit-checkbox').style.transform = 'rotate(45deg)';
+                                } else {
+                                    const index = selectedUnits.indexOf(unitId);
+                                    if (index > -1) {
+                                        selectedUnits.splice(index, 1);
+                                    }
+                                    checkboxIcon.style.display = 'none';
+                                    unitElement.querySelector('.unit-checkbox').style.transform = 'rotate(0deg)';
+                                }
+                            });
+                        } else {
+                            unitElement.addEventListener('click', () => {
+                                showPurchaseModal();
+                            });
+                        }
+                        
+                        unitsList.appendChild(unitElement);
+                    });
+                    
+                    if (unitsSnapshot.empty) {
+                        unitsList.innerHTML = '<div class="empty-state" style="padding: 20px;"><i class="fas fa-book-open"></i><p>No units available</p></div>';
+                    }
+                    
+                    unitsContainer.style.display = 'block';
+                    
+                } catch (error) {
+                    console.error('Error loading units:', error);
+                    alert('Error loading units for test.');
+                }
+            });
+            
+            // Question Slider
+            questionSlider.addEventListener('input', (e) => {
+                questionCount.textContent = e.target.value;
+            });
+            
+            // Start Test
+            startTestBtn.addEventListener('click', async () => {
+                if (selectedUnits.length === 0) {
+                    alert('Please select at least one unit');
+                    return;
+                }
+                
+                // Check if any selected unit is locked
+                const lockedSelected = selectedUnits.some(unitId => isContentLocked(unitId, 'unit'));
+                if (lockedSelected && (!currentUser || currentUser.status !== 'approved')) {
+                    showPurchaseModal();
+                    return;
+                }
+                
+                const questionCountValue = parseInt(questionSlider.value);
+                
+                try {
+                    const questionsQuery = query(
+                        collection(db, 'questions'),
+                        where('unitId', 'in', selectedUnits)
+                    );
+                    
+                    const questionsSnapshot = await getDocs(questionsQuery);
+                    let allQuestions = [];
+                    
+                    questionsSnapshot.forEach((doc) => {
+                        allQuestions.push({
+                            id: doc.id,
+                            ...doc.data()
+                        });
+                    });
+                    
+                    if (allQuestions.length === 0) {
+                        alert('No questions available for selected units');
+                        return;
+                    }
+                    
+                    if (allQuestions.length < questionCountValue) {
+                        alert(`Only ${allQuestions.length} questions available. Test will include all questions.`);
+                    }
+                    
+                    testQuestions = shuffleArray(allQuestions).slice(0, Math.min(questionCountValue, allQuestions.length));
+                    
+                    if (testQuestions.length === 0) {
+                        alert('No questions available');
+                        return;
+                    }
+                    
+                    currentQuestionIndex = 0;
+                    userAnswers = new Array(testQuestions.length).fill(null);
+                    testStartTime = new Date();
+                    timeRemaining = testQuestions.length * 60;
+                    
+                    startTimer();
+                    
+                    testSelector.style.display = 'none';
+                    testInterface.style.display = 'block';
+                    resultsContainer.style.display = 'none';
+                    
+                    loadQuestion(currentQuestionIndex);
+                    
+                } catch (error) {
+                    console.error('Error starting test:', error);
+                    alert('Error starting test. Please try again.');
+                }
+            });
+            
+            // Load Question
+            function loadQuestion(index) {
+                if (index < 0 || index >= testQuestions.length) return;
+                
+                const question = testQuestions[index];
+                
+                currentQuestion.textContent = index + 1;
+                totalQuestions.textContent = testQuestions.length;
+                
+                questionText.textContent = question.questionText;
+                
+                optionsContainer.innerHTML = '';
+                const options = ['A', 'B', 'C', 'D'];
+                
+                options.forEach((option) => {
+                    const optionText = question.options[option];
+                    if (!optionText) return;
+                    
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option-btn';
+                    if (userAnswers[index] === option) {
+                        optionBtn.classList.add('selected');
+                    }
+                    
+                    optionBtn.innerHTML = `
+                        <div class="option-label">${option}</div>
+                        <div>${optionText}</div>
+                    `;
+                    
+                    optionBtn.addEventListener('click', () => {
+                        if (userAnswers[index] !== null) return;
+                        
+                        document.querySelectorAll('.option-btn').forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        optionBtn.classList.add('selected');
+                        
+                        const isCorrect = question.correctOption === option;
+                        userAnswers[index] = option;
+                        
+                        feedback.style.display = 'block';
+                        feedback.style.animation = 'fadeIn 0.3s ease';
+                        
+                        if (isCorrect) {
+                            feedback.innerHTML = `
+                                <div style="background: rgba(76, 201, 240, 0.1); padding: 16px; border-radius: 12px; color: var(--success); display: flex; align-items: center; gap: 12px; border: 1px solid rgba(76, 201, 240, 0.2);">
+                                    <i class="fas fa-check-circle" style="font-size: 20px;"></i>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 16px;">${currentLanguage === 'hindi' ? 'सही उत्तर!' : 'Correct Answer!'}</div>
+                                        <div style="font-size: 14px; opacity: 0.9;">${currentLanguage === 'hindi' ? 'बहुत बढ़िया!' : 'Well done!'}</div>
+                                    </div>
+                                </div>
+                            `;
+                            optionBtn.classList.add('correct');
+                        } else {
+                            feedback.innerHTML = `
+                                <div style="background: rgba(247, 37, 133, 0.1); padding: 16px; border-radius: 12px; color: var(--danger); display: flex; align-items: center; gap: 12px; border: 1px solid rgba(247, 37, 133, 0.2);">
+                                    <i class="fas fa-times-circle" style="font-size: 20px;"></i>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 16px;">${currentLanguage === 'hindi' ? 'गलत उत्तर' : 'Incorrect Answer'}</div>
+                                        <div style="font-size: 14px; opacity: 0.9;">${currentLanguage === 'hindi' ? 'सही उत्तर:' : 'Correct answer:'} ${question.correctOption}</div>
+                                    </div>
+                                </div>
+                            `;
+                            optionBtn.classList.add('wrong');
+                            
+                            document.querySelectorAll('.option-btn').forEach(btn => {
+                                if (btn.querySelector('.option-label').textContent === question.correctOption) {
+                                    btn.classList.add('correct');
+                                }
+                            });
+                        }
+                        
+                        updateNavigationButtons();
+                    });
+                    
+                    optionsContainer.appendChild(optionBtn);
+                });
+                
+                feedback.style.display = 'none';
+                updateNavigationButtons();
+            }
+            
+            // Update Navigation Buttons
+            function updateNavigationButtons() {
+                prevBtn.disabled = currentQuestionIndex === 0;
+                nextBtn.style.display = currentQuestionIndex < testQuestions.length - 1 ? 'flex' : 'none';
+                submitBtn.style.display = currentQuestionIndex === testQuestions.length - 1 ? 'flex' : 'none';
+                
+                if (currentQuestionIndex < testQuestions.length - 1) {
+                    nextBtn.disabled = userAnswers[currentQuestionIndex] === null;
+                }
+            }
+            
+            // Navigation
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestionIndex < testQuestions.length - 1 && userAnswers[currentQuestionIndex] !== null) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            // Submit Test
+            submitBtn.addEventListener('click', () => {
+                if (confirm(currentLanguage === 'hindi' ? 'क्या आप टेस्ट जमा करना चाहते हैं?' : 'Are you sure you want to submit the test?')) {
+                    finishTest();
+                }
+            });
+            
+            // Finish Test
+            function finishTest() {
+                clearInterval(timerInterval);
+                
+                let correct = 0;
+                testQuestions.forEach((question, index) => {
+                    if (userAnswers[index] === question.correctOption) {
+                        correct++;
+                    }
+                });
+                
+                const total = testQuestions.length;
+                const percentage = Math.round((correct / total) * 100);
+                const timeElapsed = Math.floor((new Date() - testStartTime) / 1000);
+                const minutes = Math.floor(timeElapsed / 60);
+                const seconds = timeElapsed % 60;
+                
+                finalScore.textContent = `${correct}/${total}`;
+                scorePercentage.textContent = `${percentage}%`;
+                correctCount.textContent = correct;
+                wrongCount.textContent = total - correct;
+                accuracy.textContent = `${percentage}%`;
+                timeTaken.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                testInterface.style.display = 'none';
+                resultsContainer.style.display = 'block';
+            }
+            
+            // Timer
+            function startTimer() {
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        finishTest();
+                    }
+                }, 1000);
+            }
+            
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                timeRemainingEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining < 60) {
+                    timeRemainingEl.style.color = 'var(--danger)';
+                    timer.style.background = 'rgba(247, 37, 133, 0.1)';
+                }
+            }
+            
+            // Test Results Actions
+            retryBtn.addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                userAnswers = new Array(testQuestions.length).fill(null);
+                testStartTime = new Date();
+                timeRemaining = testQuestions.length * 60;
+                
+                startTimer();
+                
+                resultsContainer.style.display = 'none';
+                testInterface.style.display = 'block';
+                
+                loadQuestion(currentQuestionIndex);
+            });
+            
+            newTestBtn.addEventListener('click', () => {
+                resetTest();
+            });
+            
+            function resetTest() {
+                testSelector.style.display = 'block';
+                testInterface.style.display = 'none';
+                resultsContainer.style.display = 'none';
+                
+                selectedUnits = [];
+                testQuestions = [];
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                
+                document.querySelectorAll('.unit-selector-test').forEach(unit => {
+                    unit.classList.remove('selected');
+                    unit.querySelector('.fa-check').style.display = 'none';
+                    unit.querySelector('.unit-checkbox').style.transform = 'rotate(0deg)';
+                });
+                
+                clearInterval(timerInterval);
+            }
+            
+            // NEW: Parse Bulk Questions with Improved Format Support
+            function parseBulkQuestions(inputText) {
+                if (!inputText || inputText.trim() === '') {
+                    return [];
+                }
+                
+                const questions = [];
+                const lines = inputText.split('\n');
+                let currentQuestion = null;
+                let optionBuffer = null;
+                let optionCount = 0;
+                
+                // Define patterns for correct answers
+                const correctSymbols = ['✓', '✅', '✔', '★', '●', '正确', 'सही', 'صحیح'];
+                
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    
+                    if (!line) {
+                        // Save current question if it has all 4 options
+                        if (currentQuestion && optionCount === 4) {
+                            questions.push(currentQuestion);
+                        }
+                        currentQuestion = null;
+                        optionBuffer = null;
+                        optionCount = 0;
+                        continue;
+                    }
+                    
+                    // Check if line is a question (supports multiple formats)
+                    const isQuestion = 
+                        /^\d+\.\s+/.test(line) ||
+                        /^Q\d+\.\s+/i.test(line) ||
+                        /^\d+\)\s+/.test(line) ||
+                        /^\d+\s+[॰॰]/.test(line);
+                    
+                    if (isQuestion && !currentQuestion) {
+                        // Extract question number and text
+                        let questionText = line
+                            .replace(/^\d+\.\s+/, '')
+                            .replace(/^Q\d+\.\s+/i, '')
+                            .replace(/^\d+\)\s+/, '')
+                            .replace(/^\d+\s+[॰॰]\s+/, '')
+                            .trim();
+                        
+                        currentQuestion = {
+                            question: questionText,
+                            options: {},
+                            correctOption: null
+                        };
+                        optionCount = 0;
+                        optionBuffer = null;
+                        continue;
+                    }
+                    
+                    if (currentQuestion) {
+                        // Check for options (supports multiple formats)
+                        const optionPatterns = [
+                            /^\(([A-D])\)\s+(.*)/i,
+                            /^([A-D])\.\s+(.*)/i,
+                            /^([a-d])\.\s+(.*)/i,
+                            /^\(([a-d])\)\s+(.*)/i,
+                            /^(\d+)\)\s+(.*)/i,
+                            /^([A-D])\s+[॰॰]\s+(.*)/i,
+                            /^([a-d])\s+[॰॰]\s+(.*)/i
+                        ];
+                        
+                        let optionFound = false;
+                        
+                        for (const pattern of optionPatterns) {
+                            const match = line.match(pattern);
+                            if (match) {
+                                const optionLetter = match[1].toUpperCase();
+                                let optionText = match[2].trim();
+                                
+                                // Check for correct answer symbols
+                                let isCorrect = false;
+                                for (const symbol of correctSymbols) {
+                                    if (optionText.includes(symbol)) {
+                                        isCorrect = true;
+                                        optionText = optionText.replace(symbol, '').trim();
+                                        break;
+                                    }
+                                }
+                                
+                                // Also check for (Correct) or [Correct] text
+                                if (!isCorrect) {
+                                    const correctTextPatterns = [
+                                        /\(correct\)/i,
+                                        /\[correct\]/i,
+                                        /\(सही\)/i,
+                                        /\[सही\]/i,
+                                        /\(صحیح\)/i,
+                                        /\[صحیح\]/i
+                                    ];
+                                    
+                                    for (const pattern of correctTextPatterns) {
+                                        if (pattern.test(optionText)) {
+                                            isCorrect = true;
+                                            optionText = optionText.replace(pattern, '').trim();
+                                            break;
+                                        }
+                                    }
+                                }
+                                
+                                if (isCorrect) {
+                                    currentQuestion.correctOption = optionLetter;
+                                }
+                                
+                                currentQuestion.options[optionLetter] = optionText;
+                                optionCount++;
+                                optionFound = true;
+                                break;
+                            }
+                        }
+                        
+                        // If no option pattern matched, check if we need to continue previous option text
+                        if (!optionFound && currentQuestion && optionCount > 0) {
+                            // This line continues the previous option
+                            const lastOptionLetter = Object.keys(currentQuestion.options).pop();
+                            if (lastOptionLetter) {
+                                currentQuestion.options[lastOptionLetter] += ' ' + line;
+                            }
+                        }
+                    }
+                }
+                
+                // Save the last question if it exists
+                if (currentQuestion && optionCount === 4) {
+                    questions.push(currentQuestion);
+                }
+                
+                return questions;
+            }
+            
+            // NEW: Show Bulk Questions Preview
+            function showBulkQuestionsPreview(questions) {
+                if (!questions || questions.length === 0) {
+                    alert('No valid questions found. Please check the format.');
+                    return;
+                }
+                
+                questionsCountText.textContent = `${questions.length} ${translations[currentLanguage].questionsCountText}`;
+                
+                let previewHTML = '';
+                
+                questions.forEach((question, index) => {
+                    previewHTML += `
+                        <div class="preview-question-item">
+                            <div>
+                                <span class="preview-question-number">${index + 1}</span>
+                                <span class="preview-question-text">${question.question}</span>
+                            </div>
+                            <div class="preview-options">
+                                ${['A', 'B', 'C', 'D'].map(letter => `
+                                    <div class="preview-option ${letter === question.correctOption ? 'correct' : ''}">
+                                        <div class="preview-option-label">${letter}</div>
+                                        <div>${question.options[letter] || 'Not provided'}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                previewQuestionsList.innerHTML = previewHTML;
+                bulkPreviewModal.style.display = 'flex';
+            }
+            
+            // NEW: Save Bulk Questions to Firebase
+            async function saveBulkQuestions(questions) {
+                if (!questions || questions.length === 0) {
+                    alert('No questions to save');
+                    return;
+                }
+                
+                if (!currentUnitIdForBulk || !currentBookIdForBulk) {
+                    alert('Unit information missing');
+                    return;
+                }
+                
+                try {
+                    let savedCount = 0;
+                    let errorCount = 0;
+                    
+                    for (const question of questions) {
+                        try {
+                            // Check if all options are present
+                            if (!question.options.A || !question.options.B || !question.options.C || !question.options.D) {
+                                console.warn('Question missing some options:', question);
+                                errorCount++;
+                                continue;
+                            }
+                            
+                            // Check if correct option is valid
+                            if (!question.correctOption || !['A', 'B', 'C', 'D'].includes(question.correctOption)) {
+                                console.warn('Question missing valid correct option:', question);
+                                errorCount++;
+                                continue;
+                            }
+                            
+                            const questionData = {
+                                bookId: currentBookIdForBulk,
+                                unitId: currentUnitIdForBulk,
+                                questionText: question.question,
+                                options: {
+                                    A: question.options.A,
+                                    B: question.options.B,
+                                    C: question.options.C,
+                                    D: question.options.D
+                                },
+                                correctOption: question.correctOption,
+                                createdAt: serverTimestamp()
+                            };
+                            
+                            await addDoc(collection(db, 'questions'), questionData);
+                            savedCount++;
+                        } catch (error) {
+                            console.error('Error saving question:', error, question);
+                            errorCount++;
+                        }
+                    }
+                    
+                    // Show success message
+                    bulkPreviewModal.style.display = 'none';
+                    
+                    if (savedCount > 0) {
+                        alert(`Successfully saved ${savedCount} questions!${errorCount > 0 ? ` Failed to save ${errorCount} questions.` : ''}`);
+                        
+                        // Reload the unit to show new questions
+                        if (currentBookIdForBulk && currentUnitIdForBulk) {
+                            // You might want to reload the unit view here
+                        }
+                    } else {
+                        alert('Failed to save any questions. Please check the format and try again.');
+                    }
+                    
+                    // Reset state
+                    parsedMCQs = [];
+                    currentUnitIdForBulk = null;
+                    currentBookIdForBulk = null;
+                    
+                } catch (error) {
+                    console.error('Error saving bulk questions:', error);
+                    alert('Error saving questions. Please try again.');
+                }
+            }
+            
+            // NEW: Event Listeners for Bulk Preview
+            saveQuestionsBtn.addEventListener('click', () => {
+                saveBulkQuestions(parsedMCQs);
+            });
+            
+            // Utility Functions
+            function shuffleArray(array) {
+                const shuffled = [...array];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                return shuffled;
+            }
+            
+            // Check for pending user after payment
+            const pendingUser = localStorage.getItem('pendingUser');
+            if (pendingUser) {
+                const user = JSON.parse(pendingUser);
+                loginEmail.value = user.email;
+                loginPassword.value = user.password;
+                loginModal.style.display = 'flex';
+                localStorage.removeItem('pendingUser');
+            }
+        });
+    </script>
+</body>
+</html>
